@@ -1,0 +1,26 @@
+[Unit]
+Description=Filelab43 persistent job worker
+After=network.target
+
+[Service]
+Type=simple
+User=filelab
+Group=filelab
+WorkingDirectory=/opt/filelab
+EnvironmentFile=/etc/filelab.env
+ExecStart=/usr/local/bin/node /opt/filelab/worker.mjs
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+KillMode=control-group
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/filelab
+MemoryMax=512M
+TasksMax=32
+
+[Install]
+WantedBy=multi-user.target

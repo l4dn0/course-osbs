@@ -1,0 +1,90 @@
+{
+  "startedAt": "2026-12-05T07:42:41.820Z",
+  "origin": "http://127.0.0.1",
+  "case": "43",
+  "checks": [
+    "health.status is ok",
+    "version is present",
+    "server is not the infrastructure demonstration",
+    "health.topic matches the case",
+    "case has 1..10 files",
+    "input total is within the teaching limit",
+    "job id is a safe nonempty string",
+    "POST returns an accepted state",
+    "GET returns the requested job id",
+    "job completed successfully",
+    "successful job has null error",
+    "createdAt is a timestamp",
+    "startedAt is a timestamp",
+    "finishedAt is a timestamp",
+    "job timestamps are ordered",
+    "results contains 1..100 artifacts",
+    "artifact 1 size matches",
+    "artifact 2 size matches",
+    "job listing respects its contract"
+  ],
+  "downloads": [
+    {
+      "serverName": "trace.json",
+      "localName": "artifact-001.json",
+      "size": 693,
+      "sha256": "bb6bc79f22258636273d3ce82e5be5c969a8ded073cb6721f90211a8539bda7b"
+    },
+    {
+      "serverName": "report.json",
+      "localName": "artifact-002.json",
+      "size": 288,
+      "sha256": "e4ece9fcce88c123bc11d823663686e40757325bc1b8cdb55db376a97e45d94a"
+    }
+  ],
+  "outcome": "transport_passed_semantic_review_required",
+  "health": {
+    "status": "ok",
+    "version": "1.0.0",
+    "topic": "43"
+  },
+  "jobId": "23daae43-cc20-4cf9-8fb5-004704dcd4d8",
+  "observedStates": [
+    {
+      "time": "2026-12-05T07:42:41.979Z",
+      "state": "queued"
+    },
+    {
+      "time": "2026-12-05T07:42:49.054Z",
+      "state": "running"
+    },
+    {
+      "time": "2026-12-05T07:42:52.089Z",
+      "state": "succeeded"
+    }
+  ],
+  "job": {
+    "id": "23daae43-cc20-4cf9-8fb5-004704dcd4d8",
+    "state": "succeeded",
+    "createdAt": "2026-12-05T07:42:41.902Z",
+    "startedAt": "2026-12-05T07:42:48.207Z",
+    "finishedAt": "2026-12-05T07:42:51.426Z",
+    "params": {},
+    "inputs": [
+      {
+        "name": "spans.json",
+        "size": 230
+      }
+    ],
+    "error": null,
+    "results": [
+      {
+        "name": "trace.json",
+        "size": 693,
+        "url": "/api/jobs/23daae43-cc20-4cf9-8fb5-004704dcd4d8/results/trace.json"
+      },
+      {
+        "name": "report.json",
+        "size": 288,
+        "url": "/api/jobs/23daae43-cc20-4cf9-8fb5-004704dcd4d8/results/report.json"
+      }
+    ]
+  },
+  "note": "Downloaded files are untrusted data. Compare their contents with expected.json. This report does not check Linux setup, recovery or algorithm correctness.",
+  "finishedAt": "2026-12-05T07:42:52.102Z"
+}

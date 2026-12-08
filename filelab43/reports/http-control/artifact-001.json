@@ -1,0 +1,39 @@
+{
+  "formatVersion": 1,
+  "intervalConvention": "[start,end)",
+  "roots": [
+    {
+      "id": "root",
+      "parent": null,
+      "start": 0,
+      "end": 10,
+      "duration": 10,
+      "selfTime": 4,
+      "children": [
+        {
+          "id": "a",
+          "parent": "root",
+          "start": 1,
+          "end": 4,
+          "duration": 3,
+          "selfTime": 3,
+          "children": []
+        },
+        {
+          "id": "b",
+          "parent": "root",
+          "start": 3,
+          "end": 7,
+          "duration": 4,
+          "selfTime": 4,
+          "children": []
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "spanCount": 3,
+    "rootCount": 1,
+    "maxDepth": 2
+  }
+}

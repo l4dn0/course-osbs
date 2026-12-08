@@ -1,0 +1,260 @@
+
+## Time and account
+2026-12-05T07:45:50Z
+uid=0(root) gid=0(root) groups=0(root)
+
+## OS and runtime
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+x86_64
+v24.23.0
+
+## Paths and version
+lrwxrwxrwx 1 root    root      29 Dec  5 10:31 /opt/filelab -> /opt/filelab-release-ISIEBLwh
+drwxr-x--- 4 filelab filelab 4096 Dec  5 10:44 /var/lib/filelab
+lrwxrwxrwx 1 root    root      36 Dec  5 10:31 /var/www/filelab -> /opt/filelab-release-ISIEBLwh/public
+1.0.0
+/opt/filelab/server.mjs readable=yes writable=yes
+/opt/filelab/worker.mjs readable=yes writable=yes
+/var/lib/filelab readable=yes writable=yes
+84ae73da875d7c6f5d4cafa547b07865c7c14db46c484cc8ab1f94a6d556235d  /opt/filelab/server.mjs
+32f1b28ff763b54aa95b511f7c57f1622a15c373b82692fd9e29001286588a6d  /opt/filelab/worker.mjs
+
+## Service effective properties
+
+-- filelab-api --
+LoadState=loaded
+ActiveState=active
+SubState=running
+FragmentPath=/etc/systemd/system/filelab-api.service
+UnitFileState=enabled
+Restart=on-failure
+MainPID=213
+ExecStart={ path=/usr/local/bin/node ; argv[]=/usr/local/bin/node /opt/filelab/server.mjs ; ignore_errors=no ; start_time=[Sat 2026-12-05 10:44:20 MSK] ; stop_time=[n/a] ; pid=213 ; code=(null) ; status=0/0 }
+UMask=0027
+WorkingDirectory=/opt/filelab
+User=filelab
+Group=filelab
+KillMode=control-group
+
+-- filelab-worker --
+LoadState=loaded
+ActiveState=active
+SubState=running
+FragmentPath=/etc/systemd/system/filelab-worker.service
+UnitFileState=enabled
+Restart=on-failure
+MainPID=214
+ExecStart={ path=/usr/local/bin/node ; argv[]=/usr/local/bin/node /opt/filelab/worker.mjs ; ignore_errors=no ; start_time=[Sat 2026-12-05 10:44:20 MSK] ; stop_time=[n/a] ; pid=214 ; code=(null) ; status=0/0 }
+UMask=0027
+WorkingDirectory=/opt/filelab
+User=filelab
+Group=filelab
+KillMode=control-group
+
+-- nginx --
+LoadState=loaded
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/nginx.service
+UnitFileState=enabled
+Restart=no
+MainPID=302
+ExecStart={ path=/usr/sbin/nginx ; argv[]=/usr/sbin/nginx -g daemon on; master_process on; ; ignore_errors=no ; start_time=[Sat 2026-12-05 10:44:22 MSK] ; stop_time=[Sat 2026-12-05 10:44:22 MSK] ; pid=301 ; code=exited ; status=0 }
+UMask=0022
+WorkingDirectory=
+User=
+Group=
+KillMode=mixed
+
+-- ssh --
+LoadState=loaded
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/ssh.service
+UnitFileState=enabled
+Restart=on-failure
+MainPID=268
+ExecStart={ path=/usr/sbin/sshd ; argv[]=/usr/sbin/sshd -D $SSHD_OPTS ; ignore_errors=no ; start_time=[Sat 2026-12-05 10:44:21 MSK] ; stop_time=[n/a] ; pid=268 ; code=(null) ; status=0/0 }
+UMask=0022
+WorkingDirectory=
+User=
+Group=
+KillMode=process
+
+## SSH socket activation
+Triggers=ssh.service
+LoadState=loaded
+ActiveState=active
+SubState=running
+UnitFileState=enabled
+Listen=0.0.0.0:22 (Stream)
+Listen=[::]:22 (Stream)
+A disabled ssh.service can be started by an enabled ssh.socket. Judge boot availability from both units and an actual connection after reboot.
+
+## Process identities
+your 131072x1 screen size is bogus. expect trouble
+USER         PID    PPID COMMAND
+root           1       0 systemd
+root           2       1 init-systemd(Ub
+root           8       2 init
+root          70       1 systemd-journal
+systemd+     104       1 systemd-resolve
+root         113       1 systemd-udevd
+root         208       1 chronyd-starter
+root         209       1 cron
+message+     210       1 dbus-daemon
+filelab      213       1 MainThread
+filelab      214       1 MainThread
+root         216       1 networkd-dispat
+root         223       1 systemd-logind
+root         225       1 wsl-pro-service
+root         240       1 agetty
+root         244       1 agetty
+syslog       260       1 rsyslogd
+_chrony      262     208 chronyd
+root         266       1 unattended-upgr
+root         268       1 sshd
+root         302       1 nginx
+www-data     303     302 nginx
+www-data     304     302 nginx
+www-data     305     302 nginx
+www-data     306     302 nginx
+www-data     307     302 nginx
+www-data     308     302 nginx
+www-data     309     302 nginx
+www-data     311     302 nginx
+www-data     312     302 nginx
+www-data     313     302 nginx
+www-data     314     302 nginx
+www-data     315     302 nginx
+_chrony      322     262 chronyd
+root         427       2 SessionLeader
+root         428     427 Relay(429)
+root         429     428 sleep
+root         430       2 login
+root         512       1 systemd
+root         514     512 (sd-pam)
+root         569     430 bash
+root         621       2 SessionLeader
+root         622     621 Relay(623)
+root         623     622 bash
+root         624     113 (udev-worker)
+root         625     113 (udev-worker)
+root         626     113 (udev-worker)
+root         627     113 (udev-worker)
+root         628     113 (udev-worker)
+root         629     113 (udev-worker)
+root         637     623 bash
+root         651     637 ps
+
+## Listening TCP ports
+State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess                                                                                                                                                                                                                                                                                                            
+LISTEN 0      1000   10.255.255.254:53        0.0.0.0:*                                                                                                                                                                                                                                                                                                                      
+LISTEN 0      4096    127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=104,fd=17))                                                                                                                                                                                                                                                                         
+LISTEN 0      511         127.0.0.1:3000      0.0.0.0:*    users:(("MainThread",pid=213,fd=24))                                                                                                                                                                                                                                                                              
+LISTEN 0      511           0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=315,fd=5),("nginx",pid=314,fd=5),("nginx",pid=313,fd=5),("nginx",pid=312,fd=5),("nginx",pid=311,fd=5),("nginx",pid=309,fd=5),("nginx",pid=308,fd=5),("nginx",pid=307,fd=5),("nginx",pid=306,fd=5),("nginx",pid=305,fd=5),("nginx",pid=304,fd=5),("nginx",pid=303,fd=5),("nginx",pid=302,fd=5))
+LISTEN 0      4096          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=268,fd=3),("systemd",pid=1,fd=74))                                                                                                                                                                                                                                                             
+LISTEN 0      4096       127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=104,fd=19))                                                                                                                                                                                                                                                                         
+LISTEN 0      4096             [::]:22           [::]:*    users:(("sshd",pid=268,fd=4),("systemd",pid=1,fd=75))                                                                                                                                                                                                                                                             
+
+## Application health on VM loopback
+{"status":"ok","version":"1.0.0","topic":"43"}
+
+## Recent application journals only
+Dec 05 10:42:26 DERP node[694]: {"time":"2026-12-05T07:42:26.264Z","event":"succeeded","servicePid":694,"id":"65b64da4-a221-44b7-b4b9-d3fc662a3362","pid":727}
+Dec 05 10:42:26 DERP node[694]: {"time":"2026-12-05T07:42:26.506Z","event":"started","servicePid":694,"id":"40eb2e8e-bec1-4ed2-9e6b-be188fce94aa","pid":738,"testDelayMs":2000}
+Dec 05 10:42:28 DERP node[694]: {"time":"2026-12-05T07:42:28.572Z","event":"succeeded","servicePid":694,"id":"40eb2e8e-bec1-4ed2-9e6b-be188fce94aa","pid":738}
+Dec 05 10:42:28 DERP systemd[1]: Stopping filelab-worker.service - Filelab43 persistent job worker...
+Dec 05 10:42:28 DERP systemd[1]: filelab-worker.service: Deactivated successfully.
+Dec 05 10:42:28 DERP systemd[1]: Stopped filelab-worker.service - Filelab43 persistent job worker.
+Dec 05 10:42:28 DERP systemd[1]: Started filelab-worker.service - Filelab43 persistent job worker.
+Dec 05 10:42:28 DERP node[754]: {"time":"2026-12-05T07:42:28.804Z","event":"worker_ready","servicePid":754,"concurrency":2,"timeoutMs":120000,"testDelayMs":2000}
+Dec 05 10:42:29 DERP node[221]: {"time":"2026-12-05T07:42:29.064Z","event":"accepted","servicePid":221,"id":"95634a85-2b7d-4497-91a3-ae7ab88691ce","inputBytes":176}
+Dec 05 10:42:29 DERP node[221]: {"time":"2026-12-05T07:42:29.122Z","event":"accepted","servicePid":221,"id":"7d625f63-d024-4cfd-8c93-cae45c9d202b","inputBytes":176}
+Dec 05 10:42:29 DERP node[754]: {"time":"2026-12-05T07:42:29.298Z","event":"started","servicePid":754,"id":"95634a85-2b7d-4497-91a3-ae7ab88691ce","pid":765,"testDelayMs":2000}
+Dec 05 10:42:29 DERP node[754]: {"time":"2026-12-05T07:42:29.347Z","event":"started","servicePid":754,"id":"7d625f63-d024-4cfd-8c93-cae45c9d202b","pid":772,"testDelayMs":2000}
+Dec 05 10:42:29 DERP node[221]: {"time":"2026-12-05T07:42:29.406Z","event":"accepted","servicePid":221,"id":"e15a386f-d910-422c-a4f7-82f81afc5dd7","inputBytes":176}
+Dec 05 10:42:29 DERP node[221]: {"time":"2026-12-05T07:42:29.472Z","event":"accepted","servicePid":221,"id":"cae9bb54-9348-402d-b986-908691884c9b","inputBytes":176}
+Dec 05 10:42:31 DERP node[754]: {"time":"2026-12-05T07:42:31.372Z","event":"succeeded","servicePid":754,"id":"95634a85-2b7d-4497-91a3-ae7ab88691ce","pid":765}
+Dec 05 10:42:31 DERP node[754]: {"time":"2026-12-05T07:42:31.488Z","event":"succeeded","servicePid":754,"id":"7d625f63-d024-4cfd-8c93-cae45c9d202b","pid":772}
+Dec 05 10:42:31 DERP node[754]: {"time":"2026-12-05T07:42:31.555Z","event":"started","servicePid":754,"id":"e15a386f-d910-422c-a4f7-82f81afc5dd7","pid":787,"testDelayMs":2000}
+Dec 05 10:42:31 DERP node[754]: {"time":"2026-12-05T07:42:31.747Z","event":"started","servicePid":754,"id":"cae9bb54-9348-402d-b986-908691884c9b","pid":794,"testDelayMs":2000}
+Dec 05 10:42:33 DERP node[754]: {"time":"2026-12-05T07:42:33.629Z","event":"succeeded","servicePid":754,"id":"e15a386f-d910-422c-a4f7-82f81afc5dd7","pid":787}
+Dec 05 10:42:33 DERP node[754]: {"time":"2026-12-05T07:42:33.821Z","event":"succeeded","servicePid":754,"id":"cae9bb54-9348-402d-b986-908691884c9b","pid":794}
+Dec 05 10:42:33 DERP systemd[1]: Stopping filelab-worker.service - Filelab43 persistent job worker...
+Dec 05 10:42:33 DERP systemd[1]: filelab-worker.service: Deactivated successfully.
+Dec 05 10:42:33 DERP systemd[1]: Stopped filelab-worker.service - Filelab43 persistent job worker.
+Dec 05 10:42:33 DERP systemd[1]: Started filelab-worker.service - Filelab43 persistent job worker.
+Dec 05 10:42:34 DERP node[814]: {"time":"2026-12-05T07:42:34.047Z","event":"worker_ready","servicePid":814,"concurrency":1,"timeoutMs":120000,"testDelayMs":2000}
+Dec 05 10:42:34 DERP node[221]: {"time":"2026-12-05T07:42:34.329Z","event":"accepted","servicePid":221,"id":"4607a679-c677-4d15-a3c9-74388e9c07d7","inputBytes":176}
+Dec 05 10:42:34 DERP systemd[1]: Stopping filelab-api.service - Filelab43 HTTP API...
+Dec 05 10:42:34 DERP systemd[1]: filelab-api.service: Deactivated successfully.
+Dec 05 10:42:34 DERP systemd[1]: Stopped filelab-api.service - Filelab43 HTTP API.
+Dec 05 10:42:34 DERP systemd[1]: filelab-api.service: Consumed 1.214s CPU time over 1min 25.761s wall clock time, 63.6M memory peak.
+Dec 05 10:42:34 DERP systemd[1]: Started filelab-api.service - Filelab43 HTTP API.
+Dec 05 10:42:34 DERP node[814]: {"time":"2026-12-05T07:42:34.612Z","event":"started","servicePid":814,"id":"4607a679-c677-4d15-a3c9-74388e9c07d7","pid":825,"testDelayMs":2000}
+Dec 05 10:42:34 DERP node[838]: {"time":"2026-12-05T07:42:34.719Z","event":"api_ready","servicePid":838,"port":3000,"version":"1.0.0","topic":"43"}
+Dec 05 10:42:37 DERP node[814]: {"time":"2026-12-05T07:42:37.444Z","event":"succeeded","servicePid":814,"id":"4607a679-c677-4d15-a3c9-74388e9c07d7","pid":825}
+Dec 05 10:42:37 DERP systemd[1]: Stopping filelab-worker.service - Filelab43 persistent job worker...
+Dec 05 10:42:37 DERP systemd[1]: filelab-worker.service: Deactivated successfully.
+Dec 05 10:42:37 DERP systemd[1]: Stopped filelab-worker.service - Filelab43 persistent job worker.
+Dec 05 10:42:37 DERP node[838]: {"time":"2026-12-05T07:42:37.702Z","event":"accepted","servicePid":838,"id":"32b69c7a-9828-4198-bb2b-3cf80b3edbb4","inputBytes":176}
+Dec 05 10:42:37 DERP systemd[1]: Started filelab-worker.service - Filelab43 persistent job worker.
+Dec 05 10:42:37 DERP node[861]: {"time":"2026-12-05T07:42:37.787Z","event":"worker_ready","servicePid":861,"concurrency":1,"timeoutMs":120000,"testDelayMs":2000}
+Dec 05 10:42:38 DERP node[861]: {"time":"2026-12-05T07:42:38.019Z","event":"started","servicePid":861,"id":"32b69c7a-9828-4198-bb2b-3cf80b3edbb4","pid":872,"testDelayMs":2000}
+Dec 05 10:42:40 DERP node[861]: {"time":"2026-12-05T07:42:40.110Z","event":"succeeded","servicePid":861,"id":"32b69c7a-9828-4198-bb2b-3cf80b3edbb4","pid":872}
+Dec 05 10:42:40 DERP systemd[1]: Stopping filelab-worker.service - Filelab43 persistent job worker...
+Dec 05 10:42:40 DERP systemd[1]: filelab-worker.service: Deactivated successfully.
+Dec 05 10:42:40 DERP systemd[1]: Stopped filelab-worker.service - Filelab43 persistent job worker.
+Dec 05 10:42:40 DERP systemd[1]: Started filelab-worker.service - Filelab43 persistent job worker.
+Dec 05 10:42:40 DERP node[890]: {"time":"2026-12-05T07:42:40.371Z","event":"worker_ready","servicePid":890,"concurrency":1,"timeoutMs":120000,"testDelayMs":3000}
+Dec 05 10:42:40 DERP node[838]: {"time":"2026-12-05T07:42:40.585Z","event":"accepted","servicePid":838,"id":"957270eb-37dc-444f-be95-0d75fd3023bd","inputBytes":176}
+Dec 05 10:42:40 DERP node[890]: {"time":"2026-12-05T07:42:40.893Z","event":"started","servicePid":890,"id":"957270eb-37dc-444f-be95-0d75fd3023bd","pid":905,"testDelayMs":3000}
+Dec 05 10:42:40 DERP node[838]: {"time":"2026-12-05T07:42:40.976Z","event":"accepted","servicePid":838,"id":"4d21e639-03c2-4745-b1f7-63fa2a4e169d","inputBytes":176}
+Dec 05 10:42:40 DERP systemd[1]: filelab-worker.service: Sent signal SIGKILL to main process 890 (MainThread) on client request.
+Dec 05 10:42:40 DERP systemd[1]: filelab-worker.service: Main process exited, code=killed, status=9/KILL
+Dec 05 10:42:40 DERP systemd[1]: filelab-worker.service: Failed with result 'signal'.
+Dec 05 10:42:41 DERP node[838]: {"time":"2026-12-05T07:42:41.976Z","event":"accepted","servicePid":838,"id":"23daae43-cc20-4cf9-8fb5-004704dcd4d8","inputBytes":230}
+Dec 05 10:42:44 DERP systemd[1]: filelab-worker.service: Scheduled restart job, restart counter is at 1.
+Dec 05 10:42:44 DERP systemd[1]: Started filelab-worker.service - Filelab43 persistent job worker.
+Dec 05 10:42:44 DERP node[918]: {"time":"2026-12-05T07:42:44.225Z","event":"interrupted","servicePid":918,"id":"957270eb-37dc-444f-be95-0d75fd3023bd"}
+Dec 05 10:42:44 DERP node[918]: {"time":"2026-12-05T07:42:44.227Z","event":"worker_ready","servicePid":918,"concurrency":1,"timeoutMs":120000,"testDelayMs":3000}
+Dec 05 10:42:44 DERP node[918]: {"time":"2026-12-05T07:42:44.408Z","event":"started","servicePid":918,"id":"4d21e639-03c2-4745-b1f7-63fa2a4e169d","pid":929,"testDelayMs":3000}
+Dec 05 10:42:48 DERP node[918]: {"time":"2026-12-05T07:42:48.206Z","event":"succeeded","servicePid":918,"id":"4d21e639-03c2-4745-b1f7-63fa2a4e169d","pid":929}
+Dec 05 10:42:48 DERP node[838]: {"time":"2026-12-05T07:42:48.348Z","event":"accepted","servicePid":838,"id":"37ef4e5f-3ea8-4abb-b6ad-8b1e28a34118","inputBytes":51}
+Dec 05 10:42:48 DERP node[918]: {"time":"2026-12-05T07:42:48.415Z","event":"started","servicePid":918,"id":"23daae43-cc20-4cf9-8fb5-004704dcd4d8","pid":940,"testDelayMs":3000}
+Dec 05 10:42:51 DERP node[918]: {"time":"2026-12-05T07:42:51.740Z","event":"succeeded","servicePid":918,"id":"23daae43-cc20-4cf9-8fb5-004704dcd4d8","pid":940}
+Dec 05 10:42:51 DERP node[918]: {"time":"2026-12-05T07:42:51.880Z","event":"started","servicePid":918,"id":"37ef4e5f-3ea8-4abb-b6ad-8b1e28a34118","pid":951,"testDelayMs":3000}
+Dec 05 10:42:55 DERP node[918]: {"time":"2026-12-05T07:42:55.995Z","event":"failed","servicePid":918,"id":"37ef4e5f-3ea8-4abb-b6ad-8b1e28a34118","pid":951,"code":"missing_parent","message":"У узла orphan отсутствует родитель lost."}
+Dec 05 10:42:56 DERP systemd[1]: Stopping filelab-worker.service - Filelab43 persistent job worker...
+Dec 05 10:42:56 DERP systemd[1]: filelab-worker.service: Deactivated successfully.
+Dec 05 10:42:56 DERP systemd[1]: Stopped filelab-worker.service - Filelab43 persistent job worker.
+Dec 05 10:42:56 DERP systemd[1]: Started filelab-worker.service - Filelab43 persistent job worker.
+Dec 05 10:42:56 DERP node[971]: {"time":"2026-12-05T07:42:56.248Z","event":"worker_ready","servicePid":971,"concurrency":1,"timeoutMs":120000,"testDelayMs":0}
+Dec 05 10:43:56 DERP systemd[1]: Stopping filelab-api.service - Filelab43 HTTP API...
+Dec 05 10:43:56 DERP systemd[1]: Stopping filelab-worker.service - Filelab43 persistent job worker...
+Dec 05 10:43:56 DERP systemd[1]: filelab-api.service: Deactivated successfully.
+Dec 05 10:43:56 DERP systemd[1]: Stopped filelab-api.service - Filelab43 HTTP API.
+Dec 05 10:43:56 DERP systemd[1]: filelab-worker.service: Deactivated successfully.
+Dec 05 10:43:56 DERP systemd[1]: Stopped filelab-worker.service - Filelab43 persistent job worker.
+Dec 05 10:44:20 DERP systemd[1]: Started filelab-api.service - Filelab43 HTTP API.
+Dec 05 10:44:20 DERP systemd[1]: Started filelab-worker.service - Filelab43 persistent job worker.
+Dec 05 10:44:29 DERP node[214]: {"time":"2026-12-05T07:44:29.385Z","event":"worker_ready","servicePid":214,"concurrency":1,"timeoutMs":120000,"testDelayMs":0}
+Dec 05 10:44:33 DERP node[213]: {"time":"2026-12-05T07:44:33.320Z","event":"api_ready","servicePid":213,"port":3000,"version":"1.0.0","topic":"43"}
+An empty journal is NOT VERIFIED: check journal access and whether the services produced records.
+
+## Scope
+No settings changed. No restarts performed. Environment files and private keys were not read.
+A successful snapshot is not proof of code correctness, external access or reboot persistence.

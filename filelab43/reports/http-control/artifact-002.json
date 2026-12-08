@@ -1,0 +1,10 @@
+{
+  "topic": "43",
+  "completedAt": "2026-12-05T07:42:51.420Z",
+  "spanCount": 3,
+  "rootCount": 1,
+  "maxDepth": 2,
+  "ownTimeRule": "duration - unionLength(intervals of immediate children)",
+  "unit": "Единица времени входного файла",
+  "testDelayMs": 3000
+}

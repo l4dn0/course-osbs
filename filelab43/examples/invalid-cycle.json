@@ -1,0 +1,4 @@
+[
+  { "id": "a", "parent": "b", "start": 0, "end": 2 },
+  { "id": "b", "parent": "a", "start": 0, "end": 2 }
+]

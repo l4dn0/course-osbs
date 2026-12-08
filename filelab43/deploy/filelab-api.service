@@ -1,0 +1,24 @@
+[Unit]
+Description=Filelab43 HTTP API
+After=network.target
+
+[Service]
+Type=simple
+User=filelab
+Group=filelab
+WorkingDirectory=/opt/filelab
+EnvironmentFile=/etc/filelab.env
+ExecStart=/usr/local/bin/node /opt/filelab/server.mjs
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+KillMode=control-group
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/filelab
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Трасса — разбор дерева запросов</title>
+  <link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header><div class="brand"><span class="mark">↳</span> Трасса <span class="tag">Вариант 43</span></div><span id="health">Подключение…</span></header>
+  <main>
+    <section class="intro"><p class="eyebrow">СЕРВИС ОБРАБОТКИ ФАЙЛОВ НА LINUX</p><h1>Поймите, куда<br>уходит время запроса.</h1><p>Загрузите интервалы трассировки. Сервис проверит связи и вычислит длительность и собственное время каждого узла.</p></section>
+    <div class="layout">
+      <section class="card"><h2>Новая трассировка</h2><form id="upload">
+        <label class="drop" for="file"><strong>Выберите spans.json</strong><span>JSON · UTF-8 · до 10 MiB</span><input id="file" name="files" type="file" accept=".json,application/json" required></label>
+        <p class="muted">Массив объектов с полями id, parent, start и end. У корня parent равен null. До 10 000 узлов, глубина до 128 уровней.</p>
+        <button type="submit" id="submit">Обработать файл <span>→</span></button>
+      </form><p id="message" role="status" aria-live="polite"></p><details><summary>Пример входного файла</summary><pre>[{"id":"root","parent":null,"start":0,"end":10},
+ {"id":"a","parent":"root","start":1,"end":4},
+ {"id":"b","parent":"root","start":3,"end":7}]</pre><p>У root длительность 10, собственное время 4: объединение интервалов детей занимает 6 единиц.</p><a href="/example.json" download="spans.json">Скачать пример</a></details></section>
+      <section class="card"><div class="section-title"><h2>Задания</h2><button class="secondary" id="refresh">Обновить</button></div><form id="find" class="search"><label class="sr-only" for="job-id">Номер задания</label><input id="job-id" placeholder="Найти по номеру задания" maxlength="128" required><button class="secondary">Найти</button></form><p class="muted">Обновляется каждые 2 секунды. Можно закрыть страницу — обработка продолжится. Время показано с часовым поясом.</p><div id="jobs" aria-live="polite"></div></section>
+    </div>
+    <section class="card" id="detail" hidden><div class="section-title"><h2>Результат трассировки</h2><span id="selected-state" class="badge"></span></div><p id="selected-id" class="muted mono"></p><div id="job-info"></div><nav id="downloads" aria-label="Скачать результаты"></nav><div class="table-wrap"><table id="trace-table" hidden><thead><tr><th>Узел / родитель</th><th>Интервал</th><th>Длительность</th><th>Собственное время</th></tr></thead><tbody id="trace-body"></tbody></table></div></section>
+    <footer>Собственное время = длительность − объединение интервалов непосредственных детей. Пересечения учитываются один раз.</footer>
+  </main>
+</body></html>

@@ -1,0 +1,327 @@
+{
+  "startedAt": "2026-12-05T07:30:10.378Z",
+  "node": "v24.23.0",
+  "platform": "linux",
+  "scenarios": [
+    {
+      "name": "API принимает задание без worker; результат закрыт",
+      "time": "2026-12-05T07:30:13.044Z",
+      "id": "e97472fd-5366-40be-9bcd-2f3a0d11c761"
+    },
+    {
+      "name": "Контрольный результат и скачивание целиком",
+      "time": "2026-12-05T07:30:13.679Z",
+      "job": {
+        "id": "e97472fd-5366-40be-9bcd-2f3a0d11c761",
+        "state": "succeeded",
+        "createdAt": "2026-12-05T07:30:13.022Z",
+        "startedAt": "2026-12-05T07:30:13.130Z",
+        "finishedAt": "2026-12-05T07:30:13.636Z",
+        "params": {},
+        "inputs": [
+          {
+            "name": "spans.json",
+            "size": 230
+          }
+        ],
+        "error": null,
+        "results": [
+          {
+            "name": "trace.json",
+            "size": 693,
+            "url": "/api/jobs/e97472fd-5366-40be-9bcd-2f3a0d11c761/results/trace.json"
+          },
+          {
+            "name": "report.json",
+            "size": 287,
+            "url": "/api/jobs/e97472fd-5366-40be-9bcd-2f3a0d11c761/results/report.json"
+          }
+        ]
+      },
+      "root": {
+        "id": "root",
+        "parent": null,
+        "start": 0,
+        "end": 10,
+        "duration": 10,
+        "selfTime": 4,
+        "children": [
+          {
+            "id": "a",
+            "parent": "root",
+            "start": 1,
+            "end": 4,
+            "duration": 3,
+            "selfTime": 3,
+            "children": []
+          },
+          {
+            "id": "b",
+            "parent": "root",
+            "start": 3,
+            "end": 7,
+            "duration": 4,
+            "selfTime": 4,
+            "children": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ошибки параметров, числа файлов, размера, доступа к результатам",
+      "time": "2026-12-05T07:30:13.901Z",
+      "passed": true
+    },
+    {
+      "name": "Некорректный вход",
+      "time": "2026-12-05T07:30:14.443Z",
+      "job": {
+        "id": "de61b936-f981-4057-8421-076231e5c583",
+        "state": "failed",
+        "createdAt": "2026-12-05T07:30:13.910Z",
+        "startedAt": "2026-12-05T07:30:13.918Z",
+        "finishedAt": "2026-12-05T07:30:14.408Z",
+        "params": {},
+        "inputs": [
+          {
+            "name": "spans.json",
+            "size": 0
+          }
+        ],
+        "error": {
+          "code": "invalid_json",
+          "message": "Не удалось прочитать JSON. Ожидается массив интервалов."
+        },
+        "results": []
+      }
+    },
+    {
+      "name": "Некорректный вход",
+      "time": "2026-12-05T07:30:14.984Z",
+      "job": {
+        "id": "91f59b52-ab54-475f-8e73-aa7320dcff51",
+        "state": "failed",
+        "createdAt": "2026-12-05T07:30:14.452Z",
+        "startedAt": "2026-12-05T07:30:14.459Z",
+        "finishedAt": "2026-12-05T07:30:14.949Z",
+        "params": {},
+        "inputs": [
+          {
+            "name": "spans.json",
+            "size": 1
+          }
+        ],
+        "error": {
+          "code": "invalid_utf8",
+          "message": "Файл должен содержать корректный UTF-8."
+        },
+        "results": []
+      }
+    },
+    {
+      "name": "Некорректный вход",
+      "time": "2026-12-05T07:30:15.526Z",
+      "job": {
+        "id": "34daa990-d352-44e2-8792-15ff4c3a28b3",
+        "state": "failed",
+        "createdAt": "2026-12-05T07:30:14.993Z",
+        "startedAt": "2026-12-05T07:30:15.001Z",
+        "finishedAt": "2026-12-05T07:30:15.486Z",
+        "params": {},
+        "inputs": [
+          {
+            "name": "spans.json",
+            "size": 46
+          }
+        ],
+        "error": {
+          "code": "missing_parent",
+          "message": "У узла a отсутствует родитель lost."
+        },
+        "results": []
+      }
+    },
+    {
+      "name": "Изменённый допустимый вход после ошибок",
+      "time": "2026-12-05T07:30:16.075Z",
+      "job": {
+        "id": "dda0c725-aadc-4dc7-84d9-5d6505d972bf",
+        "state": "succeeded",
+        "createdAt": "2026-12-05T07:30:15.535Z",
+        "startedAt": "2026-12-05T07:30:15.544Z",
+        "finishedAt": "2026-12-05T07:30:16.027Z",
+        "params": {},
+        "inputs": [
+          {
+            "name": "spans.json",
+            "size": 90
+          }
+        ],
+        "error": null,
+        "results": [
+          {
+            "name": "trace.json",
+            "size": 502,
+            "url": "/api/jobs/dda0c725-aadc-4dc7-84d9-5d6505d972bf/results/trace.json"
+          },
+          {
+            "name": "report.json",
+            "size": 287,
+            "url": "/api/jobs/dda0c725-aadc-4dc7-84d9-5d6505d972bf/results/report.json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Параллельность 1, FIFO, нет двойного запуска, API доступен",
+      "time": "2026-12-05T07:30:19.397Z",
+      "peak": 1,
+      "jobs": [
+        {
+          "id": "86070f39-386f-4c85-b560-e96490d6e1f0",
+          "createdAt": "2026-12-05T07:30:16.179Z",
+          "startedAt": "2026-12-05T07:30:16.192Z",
+          "finishedAt": "2026-12-05T07:30:16.994Z",
+          "waitMs": 13,
+          "workMs": 802
+        },
+        {
+          "id": "e912000f-9ee6-4526-b308-112ebc1cadb1",
+          "createdAt": "2026-12-05T07:30:16.193Z",
+          "startedAt": "2026-12-05T07:30:17.014Z",
+          "finishedAt": "2026-12-05T07:30:17.796Z",
+          "waitMs": 821,
+          "workMs": 782
+        },
+        {
+          "id": "047a7c5b-c2d4-4c72-a76d-df41ff87b7a3",
+          "createdAt": "2026-12-05T07:30:16.224Z",
+          "startedAt": "2026-12-05T07:30:17.804Z",
+          "finishedAt": "2026-12-05T07:30:18.585Z",
+          "waitMs": 1580,
+          "workMs": 781
+        },
+        {
+          "id": "9de4e9f9-560d-4656-9ebf-97c66837e38a",
+          "createdAt": "2026-12-05T07:30:16.242Z",
+          "startedAt": "2026-12-05T07:30:18.590Z",
+          "finishedAt": "2026-12-05T07:30:19.384Z",
+          "waitMs": 2348,
+          "workMs": 794
+        }
+      ]
+    },
+    {
+      "name": "Параллельность 2, FIFO, нет двойного запуска, API доступен",
+      "time": "2026-12-05T07:30:21.232Z",
+      "peak": 2,
+      "jobs": [
+        {
+          "id": "5baf07ef-c55d-4065-b535-daeca1545cbd",
+          "createdAt": "2026-12-05T07:30:19.542Z",
+          "startedAt": "2026-12-05T07:30:19.564Z",
+          "finishedAt": "2026-12-05T07:30:20.371Z",
+          "waitMs": 22,
+          "workMs": 807
+        },
+        {
+          "id": "7c5cc5a0-4dd4-4306-a4a4-8398e19d7f71",
+          "createdAt": "2026-12-05T07:30:19.555Z",
+          "startedAt": "2026-12-05T07:30:19.586Z",
+          "finishedAt": "2026-12-05T07:30:20.384Z",
+          "waitMs": 31,
+          "workMs": 798
+        },
+        {
+          "id": "fa842314-c016-4bda-abbe-0b9cd2fff3a9",
+          "createdAt": "2026-12-05T07:30:19.572Z",
+          "startedAt": "2026-12-05T07:30:20.377Z",
+          "finishedAt": "2026-12-05T07:30:21.170Z",
+          "waitMs": 805,
+          "workMs": 793
+        },
+        {
+          "id": "258ee2e8-dda3-47c4-addf-c983d38e9746",
+          "createdAt": "2026-12-05T07:30:19.594Z",
+          "startedAt": "2026-12-05T07:30:20.410Z",
+          "finishedAt": "2026-12-05T07:30:21.198Z",
+          "waitMs": 816,
+          "workMs": 788
+        }
+      ]
+    },
+    {
+      "name": "Перезапуск только API сохраняет историю и не прерывает worker",
+      "time": "2026-12-05T07:30:23.716Z",
+      "id": "2ba439ab-ce31-4266-8cdf-6ca810d2df8f"
+    },
+    {
+      "name": "Остановка и запуск worker продолжают очередь",
+      "time": "2026-12-05T07:30:24.356Z",
+      "id": "3af06767-78d7-4837-a4a9-143336ae64eb"
+    },
+    {
+      "name": "Авария worker при running: interrupted, без зависания, очередь продолжается",
+      "time": "2026-12-05T07:30:25.238Z",
+      "job": {
+        "id": "28bfe606-9a7a-4a7c-a23a-fefe0284219d",
+        "state": "failed",
+        "createdAt": "2026-12-05T07:30:24.499Z",
+        "startedAt": "2026-12-05T07:30:24.512Z",
+        "finishedAt": "2026-12-05T07:30:24.720Z",
+        "params": {},
+        "inputs": [
+          {
+            "name": "spans.json",
+            "size": 230
+          }
+        ],
+        "error": {
+          "code": "interrupted",
+          "message": "Обработка прервана остановкой или сбоем обработчика. Отправьте новое задание."
+        },
+        "results": []
+      },
+      "next": "4ccd472b-18b7-498f-9858-aeba4be06d32",
+      "crashLog": "{\"time\":\"2026-12-05T07:30:24.455Z\",\"event\":\"worker_ready\",\"servicePid\":873,\"concurrency\":1,\"timeoutMs\":10000,\"testDelayMs\":3000}\n{\"time\":\"2026-12-05T07:30:24.586Z\",\"event\":\"started\",\"servicePid\":873,\"id\":\"28bfe606-9a7a-4a7c-a23a-fefe0284219d\",\"pid\":884,\"testDelayMs\":3000}\n"
+    },
+    {
+      "name": "Второй worker отклонён",
+      "time": "2026-12-05T07:30:25.345Z",
+      "output": "file:///mnt/c/Users/user/Downloads/course/filelab43/worker.mjs:22\n      if (!pid || alive(pid)) throw new Error('Другой worker уже запущен или lock не завершён; проверьте журнал и процессы.');\n                                    ^\n\nError: Другой worker уже запущен или lock не завершён; проверьте журнал и процессы.\n    at acquireLock (file:///mnt/c/Users/user/Downloads/course/filelab43/worker.mjs:22:37)\n    at async file:///mnt/c/Users/user/Downloads/course/filelab43/worker.mjs:28:1\n\nNode.js v24.23.0\n"
+    },
+    {
+      "name": "Тайм-аут завершает дочерний процесс и закрывает результат",
+      "time": "2026-12-05T07:30:25.641Z",
+      "job": {
+        "id": "83ea6b4c-82e2-4155-8beb-51b3b6bf29b1",
+        "state": "failed",
+        "createdAt": "2026-12-05T07:30:25.439Z",
+        "startedAt": "2026-12-05T07:30:25.453Z",
+        "finishedAt": "2026-12-05T07:30:25.624Z",
+        "params": {},
+        "inputs": [
+          {
+            "name": "spans.json",
+            "size": 230
+          }
+        ],
+        "error": {
+          "code": "timeout",
+          "message": "Превышено время обработки 150 мс."
+        },
+        "results": []
+      }
+    },
+    {
+      "name": "После тайм-аута обработчик остаётся работоспособен",
+      "time": "2026-12-05T07:30:25.880Z",
+      "passed": true
+    }
+  ],
+  "finishedAt": "2026-12-05T07:30:25.902Z",
+  "logs": {
+    "api": "{\"time\":\"2026-12-05T07:30:23.697Z\",\"event\":\"api_ready\",\"servicePid\":836,\"port\":33977,\"version\":\"1.0.0\",\"topic\":\"43\"}\n{\"time\":\"2026-12-05T07:30:23.753Z\",\"event\":\"accepted\",\"servicePid\":836,\"id\":\"3af06767-78d7-4837-a4a9-143336ae64eb\",\"inputBytes\":230}\n{\"time\":\"2026-12-05T07:30:24.504Z\",\"event\":\"accepted\",\"servicePid\":836,\"id\":\"28bfe606-9a7a-4a7c-a23a-fefe0284219d\",\"inputBytes\":230}\n{\"time\":\"2026-12-05T07:30:24.631Z\",\"event\":\"accepted\",\"servicePid\":836,\"id\":\"4ccd472b-18b7-498f-9858-aeba4be06d32\",\"inputBytes\":230}\n{\"time\":\"2026-12-05T07:30:25.444Z\",\"event\":\"accepted\",\"servicePid\":836,\"id\":\"83ea6b4c-82e2-4155-8beb-51b3b6bf29b1\",\"inputBytes\":230}\n{\"time\":\"2026-12-05T07:30:25.761Z\",\"event\":\"accepted\",\"servicePid\":836,\"id\":\"cc80e693-2749-42b4-8a77-02d21fcb41aa\",\"inputBytes\":230}\n",
+    "worker": "{\"time\":\"2026-12-05T07:30:25.743Z\",\"event\":\"worker_ready\",\"servicePid\":942,\"concurrency\":1,\"timeoutMs\":10000,\"testDelayMs\":0}\n{\"time\":\"2026-12-05T07:30:25.841Z\",\"event\":\"started\",\"servicePid\":942,\"id\":\"cc80e693-2749-42b4-8a77-02d21fcb41aa\",\"pid\":953,\"testDelayMs\":0}\n{\"time\":\"2026-12-05T07:30:25.869Z\",\"event\":\"succeeded\",\"servicePid\":942,\"id\":\"cc80e693-2749-42b4-8a77-02d21fcb41aa\",\"pid\":953}\n"
+  }
+}
